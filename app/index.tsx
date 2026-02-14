@@ -1,8 +1,11 @@
 import MaterialIcon from "@expo/vector-icons/MaterialIcons";
 import { LinearGradient } from "expo-linear-gradient";
+import { useRouter } from "expo-router";
 import { Image, StyleSheet, Text, TouchableOpacity } from "react-native";
 
 export default function Index() {
+  const router = useRouter();
+
   return (
     <LinearGradient colors={["#00457D", "#05051F"]} style={style.container}>
       <Image source={require("../assets/images/logo.png")} />
@@ -11,7 +14,12 @@ export default function Index() {
 
       <Text style={style.title}>Boas-vindas!</Text>
 
-      <TouchableOpacity style={style.button}>
+      <TouchableOpacity
+        onPress={() => {
+          router.push("/cities");
+        }}
+        style={style.button}
+      >
         <Text style={style.buttonTitle}>Entrar</Text>
 
         <MaterialIcon name="arrow-forward" size={24} color={"#01080E"} />
@@ -29,13 +37,11 @@ const style = StyleSheet.create({
     paddingVertical: 79,
     paddingHorizontal: 32,
   },
-
   title: {
     fontSize: 25,
     color: "#fff",
     fontFamily: "Montserrat_400Regular",
   },
-
   button: {
     width: "100%",
     height: 40,
@@ -46,7 +52,6 @@ const style = StyleSheet.create({
     flexDirection: "row",
     gap: 8,
   },
-
   buttonTitle: {
     color: "#01060E",
     fontSize: 20,

@@ -14,7 +14,7 @@ export default function RootLayout() {
     Montserrat_600SemiBold,
     Montserrat_700Bold,
   });
-  
+
   if (!loaded) {
     return null;
   }
@@ -22,6 +22,7 @@ export default function RootLayout() {
   return (
     <Stack>
       <Stack.Screen name="index" options={{ headerShown: false }} />
+      <Stack.Screen name="cities" options={{ headerShown: false }} />
     </Stack>
   );
 }
